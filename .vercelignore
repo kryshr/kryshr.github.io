@@ -1,0 +1,6 @@
+# Only the site itself is deployed: ignore everything, then allow the files it needs.
+/*
+!/index.html
+!/og-image.png
+!/THIRD-PARTY-NOTICES.md
+!/vercel.json
