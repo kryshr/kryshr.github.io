@@ -217,6 +217,7 @@ button { cursor: pointer; }
 #opening .op__line:last-child { color: var(--color-6); }
 #opening .op__s2 > .op__meta { margin-top: calc(-1 * clamp(8px, 1.6vw, 26px)); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; max-width: var(--op-w); }
 #opening .op__meta .m-text { color: var(--color-5); max-width: 34ch; }
+#opening .op__meta .m-text a { color: var(--color-4); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--color-6); }
 #opening .op__facts { align-self: end; display: grid; gap: 10px; width: min(100%, var(--op-w), 560px); }
 #opening .op__fact { display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 12px; border-radius: 34px; }
 #opening .op__fact .m-badge { font-size: 40px; flex: none; }
@@ -464,6 +465,58 @@ button { cursor: pointer; }
 }
 }
 </style>
+<style data-8b-part="section:offers">
+@layer sections {
+#offers { padding: var(--space-3) 0 0; }
+#reviews #proj-oncobrief { scroll-margin-top: 96px; }
+#offers .of__head { display: grid; grid-template-columns: auto 1fr; gap: 20px 56px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+/* The headline is two sentences; this width breaks it between them. */
+#offers .of__head .m-text-2 { max-width: 8.95em; }
+#offers .of__head .m-text-4 { color: var(--color-5); max-width: 36ch; }
+#offers .of__list { background: var(--color-3); border-radius: var(--radius-1); padding-inline: clamp(20px, 3vw, 44px); }
+#offers .of__row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(190px, 250px) minmax(150px, 190px); gap: 12px clamp(20px, 2.6vw, 40px); align-items: start; padding-block: clamp(24px, 2.8vw, 36px); }
+#offers .of__row + .of__row { border-top: 1px solid var(--color-9); }
+#offers .of__num { color: var(--color-5); font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#offers .of__body { display: grid; gap: 10px; }
+#offers .of__desc { font-size: 16px; line-height: 1.55; color: var(--color-5); max-width: 52ch; }
+#offers .of__judged, #offers .of__rel { display: grid; gap: 8px; justify-items: start; align-content: start; padding-top: 2px; }
+#offers .of__label { color: var(--color-5); }
+#offers .of__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#offers .of__chips .m-badge-2 { background: var(--color-1); color: var(--color-4); }
+#offers .of__chips .m-badge-2::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-6); }
+#offers .of__rel a { display: inline-flex; align-items: flex-start; min-height: 44px; padding-top: 3px; font-size: 15px; font-weight: 500; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--color-7); transition: text-decoration-color .3s; }
+@media (hover: hover) { #offers .of__rel a:hover { text-decoration-color: var(--color-6); } }
+#offers .of__rel .of__label { margin-bottom: -8px; }
+#offers .of__close { margin-top: 14px; padding: clamp(28px, 4vw, 56px); border-radius: var(--radius-1); background: var(--color-2); }
+#offers .of__closehead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+#offers .of__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); margin-top: clamp(26px, 3vw, 44px); padding-top: clamp(24px, 2.8vw, 36px); border-top: 1px solid var(--color-7); }
+#offers .of__steps li { display: grid; gap: 10px; align-content: start; }
+#offers .of__stepn { color: var(--color-5); }
+#offers .of__steps h4 { font-size: clamp(19px, 1.6vw, 22px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+#offers .of__steps p { color: var(--color-5); max-width: 40ch; }
+@media (max-width: 1100px) {
+  #offers .of__head { grid-template-columns: 1fr; }
+  #offers .of__head .m-text-4 { max-width: 52ch; }
+  #offers .of__row { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); }
+  #offers .of__body { grid-column: 2 / -1; }
+  #offers .of__judged { grid-column: 2; }
+  #offers .of__rel { grid-column: 3; }
+}
+@media (max-width: 860px) {
+  #offers .of__head { grid-template-columns: 1fr; }
+  #offers .of__row { grid-template-columns: 40px minmax(0, 1fr); gap: 14px 12px; padding-block: 24px; }
+  #offers .of__body { display: contents; }
+  #offers .of__body h3 { grid-column: 2; grid-row: 1; align-self: center; }
+  #offers .of__num { grid-row: 1; align-self: center; }
+  #offers .of__desc { grid-column: 1 / -1; }
+  #offers .of__judged, #offers .of__rel { grid-column: 1 / -1; }
+  #offers .of__steps { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 430px) {
+  #offers .of__head .m-text-2 { font-size: 9.4vw; }
+}
+}
+</style>
 <style data-8b-part="section:contact">
 @layer sections {
 #contact { padding: var(--space-3) 0; }
@@ -471,6 +524,8 @@ button { cursor: pointer; }
 /* The dark panel (it takes the place of the template's photo) holds the current search and the three contact pills. */
 #contact .ct__dark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-end; padding: clamp(28px, 4vw, 56px); border-radius: inherit; overflow: hidden; background: var(--color-4); color: var(--color-3); }
 #contact .ct__lead { width: min(46%, 560px); font-size: clamp(26px, 2.9vw, 42px); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
+#contact .ct__also { width: min(46%, 560px); margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4; color: var(--color-3); }
+#contact .ct__also a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--color-6); }
 #contact .ct__where { width: min(46%, 560px); margin-top: 22px; color: var(--color-7); }
 #contact .ct__form { position: relative; z-index: 1; width: min(560px, 52%); padding: clamp(16px, 1.6vw, 22px) clamp(26px, 3.2vw, 48px) clamp(28px, 3.4vw, 48px) clamp(16px, 1.6vw, 22px); display: grid; gap: 14px; }
 #contact .ct__form .m-text-2 { margin-bottom: 4px; font-size: clamp(36px, 4.6vw, 64px); }
@@ -489,7 +544,7 @@ button { cursor: pointer; }
   #contact .ct__form { order: 1; width: 100%; padding: 0 0 8px; }
   #contact .ct__row { grid-template-columns: 1fr; }
   #contact .ct__dark { order: 2; position: static; align-items: stretch; gap: 0; padding: 26px 18px 18px; --motion-notch-r: var(--radius-1); }
-  #contact .ct__lead, #contact .ct__where { width: auto; }
+  #contact .ct__lead, #contact .ct__also, #contact .ct__where { width: auto; }
   #contact .ct__lead { font-size: 26px; }
   #contact .ct__where { margin-top: 14px; }
   #contact .ct__pills { position: static; justify-items: stretch; margin-top: 24px; }
@@ -1029,7 +1084,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
       <li><a class="m-link" href="#models">Work</a></li>
       <li><a class="m-link" href="#battery">Results</a></li>
       <li><a class="m-link" href="#routes">How it works</a></li>
-      <li><a class="m-link" href="#service">More work</a></li>
+      <li><a class="m-link" href="#offers">Services</a></li>
     </ul>
     <a class="nav__logo" href="#opening" aria-label="Krysh Rajendran, back to the top">
       <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--color-6)"/><path d="M11 8v18" fill="none" stroke="var(--color-3)" stroke-width="3.4" stroke-linecap="round"/><path d="M23 8 12 17.5 23.5 26" fill="none" stroke="var(--color-3)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1053,6 +1108,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
       <li><a href="#service">More work</a></li>
       <li><a href="#faq">Case notes</a></li>
       <li><a href="#reviews">Other projects</a></li>
+      <li><a href="#offers">Services</a></li>
       <li><a href="https://linkedin.com/in/kryshr" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
     <a class="m-btn" href="#contact"><span class="m-btn__label">Get in touch</span><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></a>
@@ -1141,7 +1197,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
     <h1 id="op-title" class="op__statement" aria-label="Krysh Rajendran, AI Engineer."><span class="op__line m-text-6" style="--len:15">Krysh Rajendran</span><span class="op__line m-text-6" style="--len:15">AI Engineer.</span></h1>
     <div class="op__meta">
       <a class="m-btn" href="#models"><span class="m-btn__label">View the work</span><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></a>
-      <p class="m-text">I build production LLM agents that are measured, governed, and trusted.</p>
+      <p class="m-text">I build production LLM agents that are measured, governed, and trusted. For businesses: <a href="#offers">custom AI automation on retainer</a>.</p>
     </div>
     <ul class="op__facts" data-8b-items>
       <li class="op__fact m-surface"><span class="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg></span><p class="m-text">Took an enterprise agent from 53% to 91% answer correctness.</p></li>
@@ -1773,7 +1829,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
         <p class="m-text">Ground-up rebuild of AskData as a domain-agnostic product. An orchestrator coordinates specialized agents (planner, concept resolver, SQL generator, validator, chart picker, and a narrator held to cited values) with a pure-code hallucination verifier that checks every number in the narrative against query results before an answer ships. Semantic layer lives in git; SQLGlot targets BigQuery and Snowflake; every run is stored for replay.</p>
         <ul class="rv__tags" aria-label="Tags"><li class="m-badge-2">Python</li><li class="m-badge-2">Claude</li><li class="m-badge-2">Multi-Agent</li><li class="m-badge-2">SQLGlot</li><li class="m-badge-2">DuckDB</li><li class="m-badge-2">Guardrails</li></ul>
       </li>
-      <li class="rv__card m-surface" data-8b-box="reviews-card" style="--reviews-turn: 5deg">
+      <li id="proj-oncobrief" class="rv__card m-surface" data-8b-box="reviews-card" style="--reviews-turn: 5deg">
         <span class="m-badge-2 rv__chip">Personal</span>
         <h3 class="m-text-5">OncoBrief: Clinical Pre-Visit Intelligence</h3>
         <p class="m-text">Proof of concept on synthetic FHIR-style oncology records. Deterministic NCCN-based rules flag missing germline and genomic testing, while Claude writes a grounded chart synthesis for a pre-visit brief. The same synthetic patients drive an offline eval harness (gap precision/recall plus grounding checks) that emits a PASS/FAIL gate for CI. Non-device by design: it flags gaps and never recommends treatment.</p>
@@ -1801,6 +1857,58 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
         <ul class="rv__tags" aria-label="Tags"><li class="m-badge-2">Apps Script</li><li class="m-badge-2">SAP BO</li><li class="m-badge-2">BigQuery</li></ul>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- offers: retainer services for businesses: five automation services as a numbered list in one white panel, each with a description, what it is judged on and a link to related work, then a closing panel with the three steps of a retainer -->
+<section id="offers" class="of" data-8b-section="offers" aria-labelledby="of-title">
+  <div class="l-wrap">
+    <div class="of__head">
+      <h2 id="of-title" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">You run the business. I run the AI.</h2>
+      <p class="m-text-4">Custom AI automation for businesses, on retainer. I build the systems that take repetitive work off your team and keep them running, so you can focus on what matters. Here are five places to start.</p>
+    </div>
+    <ol class="of__list" data-8b-motion="dock" data-8b-items>
+      <li class="of__row">
+        <span class="of__num" aria-hidden="true">01</span>
+        <div class="of__body"><h3 class="m-text-5">Lead qualification and follow-up</h3><p class="of__desc">Enriches each new lead, scores it against your rules, updates the CRM, and follows up or books the meeting. Unusual and low-confidence leads go to a person.</p></div>
+        <div class="of__judged"><span class="of__label m-text-3">Judged on</span><ul class="of__chips"><li class="m-badge-2">Response time</li><li class="m-badge-2">Qualified leads that book</li></ul></div>
+        <div class="of__rel"><span class="of__label m-text-3">Related work</span><a href="#case-predict">Customer Intelligence Engine</a></div>
+      </li>
+      <li class="of__row">
+        <span class="of__num" aria-hidden="true">02</span>
+        <div class="of__body"><h3 class="m-text-5">Customer support</h3><p class="of__desc">Answers from your approved sources, completes safe actions like order lookups, and hands sensitive cases to a person with a summary of what it found and did.</p></div>
+        <div class="of__judged"><span class="of__label m-text-3">Judged on</span><ul class="of__chips"><li class="m-badge-2">Tickets resolved correctly</li><li class="m-badge-2">Reopen rate</li></ul></div>
+        <div class="of__rel"><span class="of__label m-text-3">Related work</span><a href="#case-agent">Governed AI Agent Platform</a></div>
+      </li>
+      <li class="of__row">
+        <span class="of__num" aria-hidden="true">03</span>
+        <div class="of__body"><h3 class="m-text-5">Voice reception and booking</h3><p class="of__desc">Picks up missed and after-hours calls, says it is an AI, answers approved questions, books the appointment, and routes anything urgent to a person.</p></div>
+        <div class="of__judged"><span class="of__label m-text-3">Judged on</span><ul class="of__chips"><li class="m-badge-2">Recovered bookings</li><li class="m-badge-2">Cost per booking</li></ul></div>
+      </li>
+      <li class="of__row">
+        <span class="of__num" aria-hidden="true">04</span>
+        <div class="of__body"><h3 class="m-text-5">Document processing</h3><p class="of__desc">Reads invoices and forms as they arrive, extracts the fields, validates them against your records, flags mismatches, and prepares a draft for a person to approve.</p></div>
+        <div class="of__judged"><span class="of__label m-text-3">Judged on</span><ul class="of__chips"><li class="m-badge-2">Field accuracy</li><li class="m-badge-2">Drafts needing no correction</li></ul></div>
+        <div class="of__rel"><span class="of__label m-text-3">Related work</span><a href="#proj-oncobrief">OncoBrief</a></div>
+      </li>
+      <li class="of__row">
+        <span class="of__num" aria-hidden="true">05</span>
+        <div class="of__body"><h3 class="m-text-5">Employee onboarding and service</h3><p class="of__desc">Answers policy questions, routes approvals, raises access and equipment requests by role, and shows the manager what is still open. Account creation stays behind an approval.</p></div>
+        <div class="of__judged"><span class="of__label m-text-3">Judged on</span><ul class="of__chips"><li class="m-badge-2">Time to ready</li><li class="m-badge-2">Missed tasks</li></ul></div>
+        <div class="of__rel"><span class="of__label m-text-3">Related work</span><a href="#case-agent">Governed AI Agent Platform</a></div>
+      </li>
+    </ol>
+    <div class="of__close">
+      <div class="of__closehead">
+        <h3 class="m-text-5">How a retainer works.</h3>
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Talk about a retainer</span><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span></a>
+      </div>
+      <ol class="of__steps">
+        <li><span class="of__stepn m-text-3">Step 1</span><h4>Start with one process.</h4><p class="m-text">Tell me where your team loses the most time. I walk through recent real cases with the people who do the work and map the triggers, systems, rules, exceptions and approvals.</p></li>
+        <li><span class="of__stepn m-text-3">Step 2</span><h4>Built around your business.</h4><p class="m-text">Every build is custom. It follows your stack, your rules and your permissions, with a person in the loop wherever it matters.</p></li>
+        <li><span class="of__stepn m-text-3">Step 3</span><h4>I stay on.</h4><p class="m-text">The retainer covers running it, fixing it and improving it as your business changes. You get the time back without hiring a team to maintain it.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1843,6 +1951,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
     <div class="ct__panel">
       <div class="ct__dark" data-8b-motion="notch" data-8b-enter="82%">
         <p class="ct__lead">Open to Senior AI Engineer roles in agentic systems, LLM evaluation, and enterprise AI platforms.</p>
+        <p class="ct__also">Also taking retainer clients for <a href="#offers">custom AI automation</a>.</p>
         <p class="ct__where m-text-3">Miami, FL · Remote US</p>
         <ul class="ct__pills" data-8b-motion="dock" data-8b-items>
           <li class="m-surface"><span class="m-text-3">Email</span><a class="m-link" href="mailto:krysh1998@gmail.com">krysh1998@gmail.com</a></li>
@@ -1852,7 +1961,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
       </div>
       <form class="ct__form m-tab" id="contactForm">
         <h2 id="ct-title" class="m-text-2">Let's connect.</h2>
-        <p class="m-text">Send a message here, or use the links below.</p>
+        <p class="m-text">Hiring, or want AI working in your business? Send a message here, or use the links below.</p>
         <div class="ct__row">
           <label class="m-field"><span class="m-field__label">Name</span><input class="m-field__control" name="name" type="text" autocomplete="name" required></label>
           <label class="m-field"><span class="m-field__label">Email</span><input class="m-field__control" name="email" type="email" autocomplete="email" required></label>
@@ -1872,7 +1981,7 @@ html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.02
     <div class="ft__grid">
       <div class="ft__brand"><h2 id="ft-title" class="m-text-5">Krysh Rajendran</h2><p class="m-text">AI Engineering · Agentic Systems · Miami, FL</p></div>
       <div><h2 class="m-text-3">Work</h2><ul><li><a class="m-link" href="#mo-uno">Governed AI Agent Platform</a></li><li><a class="m-link" href="#mo-nero">AskData</a></li><li><a class="m-link" href="#mo-argento">Customer Intelligence Engine</a></li><li><a class="m-link" href="#service">More work</a></li></ul></div>
-      <div><h2 class="m-text-3">Site</h2><ul><li><a class="m-link" href="#battery">Results</a></li><li><a class="m-link" href="#routes">How it works</a></li><li><a class="m-link" href="#faq">Case notes</a></li><li><a class="m-link" href="#reviews">Other projects</a></li></ul></div>
+      <div><h2 class="m-text-3">Site</h2><ul><li><a class="m-link" href="#battery">Results</a></li><li><a class="m-link" href="#routes">How it works</a></li><li><a class="m-link" href="#faq">Case notes</a></li><li><a class="m-link" href="#reviews">Other projects</a></li><li><a class="m-link" href="#offers">Services</a></li></ul></div>
       <div><h2 class="m-text-3">Contact</h2><ul><li><a class="m-link" href="mailto:krysh1998@gmail.com">krysh1998@gmail.com</a></li><li><a class="m-link" href="https://linkedin.com/in/kryshr" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="m-link" href="https://github.com/kryshr" target="_blank" rel="noopener">GitHub</a></li><li><a class="m-link" href="#contact">Get in touch</a></li></ul></div>
     </div>
     <p class="ft__mark m-text-6" style="--len:6" aria-hidden="true" data-8b-split="chars">Krysh<span>.</span></p>
